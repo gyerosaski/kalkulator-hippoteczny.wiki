@@ -36,6 +36,23 @@ Uruchamia dev server Angulara wraz z oknem Tauri (desktop, HMR). Persystencja id
 Tauri — plik `%APPDATA%/kalkulator-hippoteczny/calculations.json`. Ten tryb jest wymagany do
 weryfikacji natywnych okien dialogowych (zapis/otwarcie pliku) i realnego zapisu danych.
 
+### Debugowanie frontendu z IntelliJ
+
+W trybie `tauri:dev` (build debug) okno WebView2 wystawia Chrome DevTools Protocol na
+`localhost:9222`. W buildzie release (`tauri:build`) port nie jest otwierany.
+
+1. Uruchom `npm run tauri:dev` (albo konfigurację **tauri dev** w IntelliJ) i poczekaj na okno aplikacji.
+2. W IntelliJ uruchom w trybie Debug konfigurację **Tauri WebView2 (attach)** (typ „Attach to
+   Node.js/Chrome”, port 9222). Obie konfiguracje są w repo w katalogu `.run/` — IntelliJ wczytuje je
+   automatycznie.
+3. Breakpointy w `src/app/**/*.ts` działają dzięki source mapom z dev servera.
+
+Kontrola: `http://localhost:9222/json` powinien zwrócić cel z adresem `http://localhost:4200/`.
+Port 9222 musi być wolny (zajmie go np. Chrome uruchomiony z `--remote-debugging-port=9222`).
+Szczegóły:
+[`docs/technikalia/tauri.md`](https://github.com/gyerosaski/kalkulator-hippoteczny/blob/main/docs/technikalia/tauri.md)
+(sekcja „Debugowanie frontendu z IDE”).
+
 Spakowanie do instalatorów (MSI + NSIS) — artefakty w `src-tauri/target/release/bundle/`:
 
 ```bash
